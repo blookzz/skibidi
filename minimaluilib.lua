@@ -467,34 +467,34 @@ local Theme = {
 	-- Surface opacity is chosen at construction time.
 	Transparent = true,
 	-- Surfaces
-	Bg0 = Color3.fromRGB(26, 30, 34),
-	Bg1 = Color3.fromRGB(30, 35, 40),
-	Bg2 = Color3.fromRGB(47, 54, 60),
-	Bg3 = Color3.fromRGB(32, 38, 43),
+	Bg0 = Color3.fromRGB(12, 12, 12),
+	Bg1 = Color3.fromRGB(18, 18, 18),
+	Bg2 = Color3.fromRGB(26, 26, 26),
+	Bg3 = Color3.fromRGB(20, 19, 15),
 
-	-- Accent  (muted sage default)
-	Accent = Color3.fromRGB(159, 211, 188),
-	AccentDim = Color3.fromRGB(92, 108, 110),
-	AccentSec = Color3.fromRGB(204, 231, 217),
+	-- Accent  (original amber default)
+	Accent = Color3.fromRGB(220, 160, 60),
+	AccentDim = Color3.fromRGB(100, 72, 28),
+	AccentSec = Color3.fromRGB(255, 200, 90),
 
 	-- Toggle
-	ToggleOff = Color3.fromRGB(71, 81, 86),
-	ToggleOn = Color3.fromRGB(82, 139, 115),
-	Knob = Color3.fromRGB(235, 244, 238),
+	ToggleOff = Color3.fromRGB(38, 34, 26),
+	ToggleOn = Color3.fromRGB(180, 120, 40),
+	Knob = Color3.fromRGB(255, 220, 140),
 
 	-- Interaction
-	Hover = Color3.fromRGB(60, 70, 75),
+	Hover = Color3.fromRGB(32, 30, 24),
 	ToggleW = 32,
 	ToggleH = 16,
 	KnobSz = 12,
 
 	-- Text
-	TextPrimary = Color3.fromRGB(238, 241, 242),
-	TextMuted = Color3.fromRGB(173, 185, 191),
-	ActiveTabText = Color3.fromRGB(240, 248, 244),
+	TextPrimary = Color3.fromRGB(235, 215, 170),
+	TextMuted = Color3.fromRGB(100, 85, 60),
+	ActiveTabText = Color3.fromRGB(255, 255, 225),
 
 	-- Input
-	InputBg = Color3.fromRGB(33, 39, 44),
+	InputBg = Color3.fromRGB(14, 13, 10),
 
 	-- Sizing
 	HeaderHeight = 36,
@@ -574,6 +574,23 @@ end
 -- ============================================================
 local Presets = {
 	minimal = {
+		Bg0 = Color3.fromRGB(26, 30, 34),
+		Bg1 = Color3.fromRGB(30, 35, 40),
+		Bg2 = Color3.fromRGB(47, 54, 60),
+		Bg3 = Color3.fromRGB(32, 38, 43),
+		Accent = Color3.fromRGB(159, 211, 188),
+		AccentDim = Color3.fromRGB(92, 108, 110),
+		AccentSec = Color3.fromRGB(204, 231, 217),
+		ToggleOff = Color3.fromRGB(71, 81, 86),
+		ToggleOn = Color3.fromRGB(82, 139, 115),
+		Knob = Color3.fromRGB(235, 244, 238),
+		Hover = Color3.fromRGB(60, 70, 75),
+		TextPrimary = Color3.fromRGB(238, 241, 242),
+		TextMuted = Color3.fromRGB(173, 185, 191),
+		ActiveTabText = Color3.fromRGB(240, 248, 244),
+		InputBg = Color3.fromRGB(33, 39, 44),
+	},
+	gold = {
 		Bg0 = Theme.Bg0,
 		Bg1 = Theme.Bg1,
 		Bg2 = Theme.Bg2,
@@ -589,23 +606,6 @@ local Presets = {
 		TextMuted = Theme.TextMuted,
 		ActiveTabText = Theme.ActiveTabText,
 		InputBg = Theme.InputBg,
-	},
-	gold = {
-		Bg0 = Color3.fromRGB(12, 12, 12),
-		Bg1 = Color3.fromRGB(18, 18, 18),
-		Bg2 = Color3.fromRGB(26, 26, 26),
-		Bg3 = Color3.fromRGB(20, 19, 15),
-		Accent = Color3.fromRGB(220, 160, 60),
-		AccentDim = Color3.fromRGB(100, 72, 28),
-		AccentSec = Color3.fromRGB(255, 200, 90),
-		ToggleOff = Color3.fromRGB(38, 34, 26),
-		ToggleOn = Color3.fromRGB(180, 120, 40),
-		Knob = Color3.fromRGB(255, 220, 140),
-		Hover = Color3.fromRGB(32, 30, 24),
-		TextPrimary = Color3.fromRGB(235, 215, 170),
-		TextMuted = Color3.fromRGB(100, 85, 60),
-		ActiveTabText = Color3.fromRGB(255, 255, 225),
-		InputBg = Color3.fromRGB(14, 13, 10),
 	},
 	midnight = {
 		Bg0 = Color3.fromRGB(10, 11, 16),
