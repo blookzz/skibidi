@@ -525,21 +525,21 @@ local Theme = {
 	-- Every one of these can be turned off individually if a game's
 	-- performance budget is tight; nothing else in the library depends
 	-- on them being enabled.
-	Glow = false, -- soft accent bloom behind panels/controls
+	Glow = true, -- soft accent bloom behind panels/controls
 	GlowStrength = 0.82, -- transparency of the bloom (0 = solid, 1 = off)
-	AnimatedBorder = false, -- slowly rotating gradient on panel strokes
+	AnimatedBorder = true, -- slowly rotating gradient on panel strokes
 	BorderSpeed = 22, -- degrees per second for the above
 	Ripple = true, -- click ripple on buttons/rows
-	Shine = false, -- diagonal light sweep across hovered buttons
-	Grain = false, -- faint texture over large surfaces
+	Shine = true, -- diagonal light sweep across hovered buttons
+	Grain = true, -- faint texture over large surfaces
 	GrainStrength = 0.975, -- ImageTransparency of the texture layer
 	Blur = false, -- global 3D blur while any panel is open
-	Gloss = false, -- vertical light gradient over cards and rows
-	LitEdge = false, -- outlines that catch light along their top edge
-	StrokeAlpha = 0.60, -- resting transparency of those outlines
-	Stagger = false, -- staggered pop-in as rows are built
+	Gloss = true, -- vertical light gradient over cards and rows
+	LitEdge = true, -- outlines that catch light along their top edge
+	StrokeAlpha = 0.34, -- resting transparency of those outlines
+	Stagger = true, -- staggered pop-in as rows are built
 	Elevation = 0.38, -- panel drop-shadow strength (0 = pitch black)
-	Flow = false, -- travelling shimmer across progress fills
+	Flow = true, -- travelling shimmer across progress fills
 	FlowSpeed = 0.55, -- gradient offsets per second for the above
 
 	-- Gradient endpoints used for accent fills (slider fill, active tab,
@@ -768,6 +768,19 @@ local function MakePadding(parent, l, r, t, b)
 	return p
 end
 
+-- Multiplicative vertical gradient: full colour at the top fading a touch
+-- darker at the bottom. Because it multiplies the parent's (possibly
+-- tweened) BackgroundColor3 it adds depth to any surface without
+-- introducing new palette colours or fighting hover/state tweens.
+local function MakeSheen(parent, strength)
+	local g = Instance.new("UIGradient")
+	g.Rotation = 90
+	local k = 1 - (strength or 0.12)
+	g.Color = ColorSequence.new(Color3.new(1, 1, 1), Color3.new(k, k, k))
+	g.Parent = parent
+	return g
+end
+
 local function MakeListLayout(parent, dir, pad, ha, va)
 	local l = Instance.new("UIListLayout")
 	l.FillDirection = dir or Enum.FillDirection.Vertical
@@ -957,10 +970,10 @@ end
 
 local function MakeEdge(parent, color, thickness, alpha)
 	local s = MakeStroke(parent, EdgeRest(color), thickness or 1)
-	s.Transparency = alpha or Theme.StrokeAlpha or 0.60
 	if not Theme.LitEdge then
 		return s
 	end
+	s.Transparency = alpha or Theme.StrokeAlpha or 0.34
 	local g = Instance.new("UIGradient")
 	g.Rotation = 90
 	g.Color = ColorSequence.new({
@@ -1031,7 +1044,6 @@ end
 local function MakeAnimatedStroke(parent, accent, thickness, speed)
 	local s = MakeStroke(parent, accent or Theme.Accent, thickness or 1.2)
 	if not Theme.AnimatedBorder then
-		s.Transparency = Theme.StrokeAlpha
 		return s, nil
 	end
 	local a, b = AccentPair(accent)
@@ -2768,7 +2780,7 @@ function Skibidi.CreatePanel(Options)
 	-- Border shimmers slowly around the panel when Theme.AnimatedBorder is
 	-- on; falls back to a plain accent stroke when it isn't.
 	local FrameStroke = MakeAnimatedStroke(Frame, Accent, 1.4)
-	MakeGloss(Frame, 0.14)
+	MakeGlass(Frame, 0.14)
 	MakeGrain(Frame)
 
 	-- Drop shadow. The panel clips its descendants, so the shadow lives
@@ -2874,6 +2886,27 @@ function Skibidi.CreatePanel(Options)
 			g.Color = ColorSequence.new(Color3.new(v0, v0, v0), Color3.new(lo, lo, lo))
 			g.Parent = HeaderPatch
 		end
+	end
+
+	-- Accent wash across the header: strongest on the left behind the
+	-- title, gone by the middle, so the title sits in its own pool of
+	-- colour without tinting the buttons on the right.
+	local HeaderWash = Instance.new("Frame")
+	HeaderWash.Size = UDim2.new(1, 0, 1, 0)
+	HeaderWash.BackgroundColor3 = Accent
+	HeaderWash.BorderSizePixel = 0
+	HeaderWash.ZIndex = 2
+	HeaderWash.Parent = Header
+	MakeCorner(HeaderWash, UDim.new(0, Theme.CornerRadius))
+	do
+		local g = Instance.new("UIGradient")
+		g.Rotation = 0
+		g.Transparency = NumberSequence.new({
+			NumberSequenceKeypoint.new(0.00, 0.86),
+			NumberSequenceKeypoint.new(0.42, 0.97),
+			NumberSequenceKeypoint.new(1.00, 1.00),
+		})
+		g.Parent = HeaderWash
 	end
 
 	local showDiscord = Options.Discord == true
@@ -3021,7 +3054,7 @@ function Skibidi.CreatePanel(Options)
 	AccentLine.Size = UDim2.new(1, -20, 0, 1)
 	AccentLine.Position = UDim2.new(0, 10, 1, -1)
 	AccentLine.BackgroundColor3 = Lighten(Accent, 0.10)
-	AccentLine.BackgroundTransparency = 0.84
+	AccentLine.BackgroundTransparency = 0.35
 	AccentLine.BorderSizePixel = 0
 	AccentLine.ZIndex = 3
 	AccentLine.Parent = Header
@@ -3119,7 +3152,7 @@ function Skibidi.CreatePanel(Options)
 		DiscordBtn.Parent = Header
 		MakeCorner(DiscordBtn, UDim.new(0, 7))
 		MakeEdge(DiscordBtn, Accent, 1, 0.55)
-		MakeGloss(DiscordBtn, 0.16)
+		MakeSheen(DiscordBtn, 0.16)
 		MakeRipple(DiscordBtn, Theme.AccentSec, 7)
 
 		local DiscordIcon = Instance.new("ImageLabel")
@@ -3240,7 +3273,7 @@ function Skibidi.CreatePanel(Options)
 		TabUnderline.Size = UDim2.new(1, -20, 0, 1)
 		TabUnderline.Position = UDim2.new(0, 10, 0, HEADER_H + TABBAR_H - 1)
 		TabUnderline.BackgroundColor3 = AccentDim
-		TabUnderline.BackgroundTransparency = 0.68
+		TabUnderline.BackgroundTransparency = 0.3
 		TabUnderline.BorderSizePixel = 0
 		TabUnderline.ZIndex = 2
 		TabUnderline.Parent = Frame
@@ -3268,7 +3301,13 @@ function Skibidi.CreatePanel(Options)
 			btn.ZIndex = 3
 			btn.Parent = TabBar
 			MakeCorner(btn, UDim.new(0, 7))
-			tabGrads[i] = MakeGloss(btn, 0.10)
+			MakeEdge(btn, AccentDim, 1)
+			-- One gradient per tab, re-coloured on activation rather than
+			-- created and destroyed, so switching tabs allocates nothing.
+			local g = Instance.new("UIGradient")
+			g.Rotation = 90
+			g.Parent = btn
+			tabGrads[i] = g
 			local fit = Instance.new("UITextSizeConstraint", btn)
 			fit.MaxTextSize = 12
 			fit.MinTextSize = 8
@@ -3331,7 +3370,7 @@ function Skibidi.CreatePanel(Options)
 		TabUnderline.Size = UDim2.new(0, 1, 1, -(HEADER_H + 10))
 		TabUnderline.Position = UDim2.new(0, RAIL_W, 0, HEADER_H + 5)
 		TabUnderline.BackgroundColor3 = AccentDim
-		TabUnderline.BackgroundTransparency = 0.68
+		TabUnderline.BackgroundTransparency = 0.3
 		TabUnderline.BorderSizePixel = 0
 		TabUnderline.ZIndex = 2
 		TabUnderline.Parent = Frame
@@ -3353,8 +3392,12 @@ function Skibidi.CreatePanel(Options)
 			btn.ZIndex = 3
 			btn.Parent = TabBar
 			MakeCorner(btn, UDim.new(0, 7))
+			MakeEdge(btn, AccentDim, 1)
 			MakePadding(btn, 12, 6, 0, 0)
-			tabGrads[i] = MakeGloss(btn, 0.10)
+			local g = Instance.new("UIGradient")
+			g.Rotation = 90
+			g.Parent = btn
+			tabGrads[i] = g
 			TabBtns[i] = btn
 		end
 
@@ -3414,7 +3457,7 @@ function Skibidi.CreatePanel(Options)
 		sf.Visible = (i == 1)
 		sf.Parent = Frame
 		MakePadding(sf, Theme.Padding, Theme.Padding, Theme.Padding, Theme.Padding)
-		MakeListLayout(sf, Enum.FillDirection.Vertical, 8)
+		MakeListLayout(sf, Enum.FillDirection.Vertical, 6)
 		tabFrames[i] = sf
 	end
 
@@ -4542,7 +4585,7 @@ function Skibidi.CreateSection(Parent, Options)
 	Divider.Size = UDim2.new(1, -16, 0, 1)
 	Divider.Position = UDim2.new(0, 8, 0, 34)
 	Divider.BackgroundColor3 = Theme.Accent
-	Divider.BackgroundTransparency = 0.78
+	Divider.BackgroundTransparency = 0.35
 	Divider.BorderSizePixel = 0
 	Divider.LayoutOrder = 1
 	do
@@ -4678,7 +4721,8 @@ function Skibidi.CreateButton(Parent, Options)
 		BtnIcon = InlineIcon(Btn, Options.Icon, Options.IconSize or 14, iconRest, 6)
 	end
 
-	-- The underline marks a button waiting for a second confirmation click.
+	-- A hairline that grows out of the centre on hover. It gives the row
+	-- a focal point, which a uniform background tint never does.
 	local Underline = Instance.new("Frame")
 	Underline.AnchorPoint = Vector2.new(0.5, 1)
 	Underline.Position = UDim2.new(0.5, 0, 1, -1)
@@ -4717,7 +4761,8 @@ function Skibidi.CreateButton(Parent, Options)
 			TweenService:Create(BtnIcon, TweenFast, { ImageColor3 = Theme.Accent }):Play()
 		end
 		TweenService:Create(BtnScale, TweenFast, { Scale = 1.02 }):Play()
-		TweenService:Create(RowEdge, TweenFast, { Color = Theme.Accent, Transparency = 0.50 }):Play()
+		TweenService:Create(RowEdge, TweenFast, { Color = Theme.Accent, Transparency = 0.05 }):Play()
+		TweenService:Create(Underline, TweenSpring, { Size = UDim2.new(0.5, 0, 0, 2) }):Play()
 		if RowGlow then
 			RowGlow.SetAlpha(0.78, TweenMed)
 		end
@@ -4732,7 +4777,7 @@ function Skibidi.CreateButton(Parent, Options)
 			TweenService:Create(BtnIcon, TweenFast, { ImageColor3 = iconRest }):Play()
 		end
 		TweenService:Create(BtnScale, TweenFast, { Scale = 1 }):Play()
-		TweenService:Create(RowEdge, TweenFast, { Color = EdgeRest(), Transparency = Theme.StrokeAlpha or 0.60 }):Play()
+		TweenService:Create(RowEdge, TweenFast, { Color = EdgeRest(), Transparency = Theme.StrokeAlpha or 0.34 }):Play()
 		TweenService:Create(Underline, TweenFast, { Size = UDim2.new(0, 0, 0, 2) }):Play()
 		if RowGlow then
 			RowGlow.SetAlpha(1, TweenMed)
@@ -4765,7 +4810,7 @@ function Skibidi.CreateButton(Parent, Options)
 		armed = false
 		armToken = armToken + 1
 		SetText(Btn, baseText)
-		TweenService:Create(RowEdge, TweenFast, { Color = EdgeRest(), Transparency = Theme.StrokeAlpha or 0.60 }):Play()
+		TweenService:Create(RowEdge, TweenFast, { Color = EdgeRest(), Transparency = Theme.StrokeAlpha or 0.34 }):Play()
 		TweenService:Create(Underline, TweenFast, { Size = UDim2.new(0, 0, 0, 2) }):Play()
 		if BtnIcon then
 			TweenService:Create(BtnIcon, TweenFast, { ImageColor3 = iconRest }):Play()
@@ -4816,7 +4861,7 @@ function Skibidi.CreateButton(Parent, Options)
 		end
 		TweenService:Create(RowBg, TweenFast, { BackgroundColor3 = restColor }):Play()
 		TweenService:Create(RowEdge, TweenFast, {
-			Transparency = disabled and 0.75 or (Theme.StrokeAlpha or 0.60),
+			Transparency = disabled and 0.75 or (Theme.StrokeAlpha or 0.34),
 			Color = EdgeRest(),
 		}):Play()
 		Underline.Size = UDim2.new(0, 0, 0, 2)
@@ -4875,7 +4920,7 @@ function Skibidi.CreateToggle(Parent, Options)
 	MakeGloss(Row, 0.10)
 	if state then
 		RowEdge.Color = Theme.Accent
-		RowEdge.Transparency = 0.72
+		RowEdge.Transparency = 0.18
 	end
 
 	local Lbl = Instance.new("TextLabel", Row)
@@ -4958,7 +5003,7 @@ function Skibidi.CreateToggle(Parent, Options)
 		-- be read at a glance without inspecting each switch.
 		TweenService:Create(RowEdge, TweenMed, {
 			Color = on and Theme.Accent or EdgeRest(),
-			Transparency = on and 0.72 or (Theme.StrokeAlpha or 0.60),
+			Transparency = on and 0.18 or (Theme.StrokeAlpha or 0.34),
 		}):Play()
 	end
 
@@ -5097,7 +5142,7 @@ function Skibidi.CreateTextInput(Parent, Options)
 			:Create(
 				boxStroke,
 				TweenFast,
-				{ Color = EdgeRest(), Thickness = 1, Transparency = Theme.StrokeAlpha or 0.60 }
+				{ Color = EdgeRest(), Thickness = 1, Transparency = Theme.StrokeAlpha or 0.34 }
 			)
 			:Play()
 		if boxGlow then
@@ -5479,7 +5524,7 @@ function Skibidi.CreateInputList(Parent, Options)
 			TweenService:Create(
 				slotStroke,
 				TweenFast,
-				{ Color = EdgeRest(), Thickness = 1, Transparency = Theme.StrokeAlpha or 0.60 }
+				{ Color = EdgeRest(), Thickness = 1, Transparency = Theme.StrokeAlpha or 0.34 }
 			):Play()
 			TweenService:Create(Badge, TweenFast, { TextColor3 = Theme.TextMuted }):Play()
 			values[i] = TB.Text
@@ -5693,7 +5738,7 @@ function Skibidi.CreateDivider(Parent, Options)
 		local d = Instance.new("Frame")
 		d.Size = UDim2.new(1, 0, 0, 1)
 		d.BackgroundColor3 = Theme.Accent
-		d.BackgroundTransparency = 0.78
+		d.BackgroundTransparency = 0.4
 		d.BorderSizePixel = 0
 		d.Parent = Parent
 		fadeEnds(d, 0)
@@ -5710,7 +5755,7 @@ function Skibidi.CreateDivider(Parent, Options)
 	Line.Size = UDim2.new(1, 0, 0, 1)
 	Line.Position = UDim2.new(0, 0, 0.5, 0)
 	Line.BackgroundColor3 = Theme.Accent
-	Line.BackgroundTransparency = 0.78
+	Line.BackgroundTransparency = 0.45
 	Line.BorderSizePixel = 0
 	fadeEnds(Line, 0)
 
@@ -8046,13 +8091,13 @@ function Skibidi.CreateCardList(Parent, Options)
 			TweenService:Create(
 				card.Edge,
 				info,
-				{ Color = on and Theme.Accent or EdgeRest(), Transparency = on and 0 or (Theme.StrokeAlpha or 0.60) }
+				{ Color = on and Theme.Accent or EdgeRest(), Transparency = on and 0 or (Theme.StrokeAlpha or 0.34) }
 			):Play()
 			TweenService:Create(card.Tick, info, { Size = UDim2.new(0, 3, 0, on and card.TickMax or 0) }):Play()
 		else
 			card.Frame.BackgroundColor3, card.Title.TextColor3 = bg, text
 			card.Edge.Color, card.Edge.Transparency =
-				on and Theme.Accent or EdgeRest(), on and 0 or (Theme.StrokeAlpha or 0.60)
+				on and Theme.Accent or EdgeRest(), on and 0 or (Theme.StrokeAlpha or 0.34)
 			card.Tick.Size = UDim2.new(0, 3, 0, on and card.TickMax or 0)
 		end
 		card.Check.Text = on and "✓" or ""
@@ -8673,7 +8718,7 @@ function Skibidi.CreateStatusHUD(Options)
 	Card.Parent = Root
 	MakeCorner(Card, UDim.new(0, Theme.CornerRadius))
 	MakeAnimatedStroke(Card, Accent, 1.4)
-	MakeGloss(Card, 0.14)
+	MakeGlass(Card, 0.14)
 	do
 		local grain = MakeGrain(Card)
 		if grain then
@@ -9232,7 +9277,7 @@ function Skibidi.CreateStatusHUD(Options)
 			local dot = on and Accent or Theme.TextMuted
 			local txt = on and Theme.ActiveTabText or (alive and Theme.TextPrimary or Theme.TextMuted)
 			local edgeColor = on and Accent or EdgeRest()
-			local edgeAlpha = on and 0 or (Theme.StrokeAlpha or 0.60)
+			local edgeAlpha = on and 0 or (Theme.StrokeAlpha or 0.34)
 			if animate then
 				TweenService:Create(Btn, TweenFast, { BackgroundColor3 = bg }):Play()
 				TweenService:Create(Dot, TweenFast, { BackgroundColor3 = dot }):Play()
