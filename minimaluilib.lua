@@ -8307,6 +8307,8 @@ end
 --   Visible      bool        Start shown                  (default true)
 --   ToggleKey    Enum.KeyCode | string   Hotkey that shows/hides the HUD
 --
+--   ShowNet      bool      Combined send and receive rate in kB/s (default true).
+--   NetLabel     string    Caption for that rate (default "NET").
 --   ShowFps / ShowPing   bool  Which readouts to show     (default true)
 --   FpsLabel / PingLabel string  Readout captions   (default "FPS"/"PING")
 --   ColorCode    bool        Green/amber/red by quality   (default true)
@@ -8352,7 +8354,7 @@ end
 --     SetSize(w, h), SetScale(n), SetAutoScale(bool), SetPosition(UDim2),
 --     SetDragAxis("Y" | "XY" | "X"), GetDragAxis(),
 --     SetVisible(bool), ToggleVisible(), IsVisible(), Destroy(),
---     SetShowFps(bool), SetShowPing(bool), GetFps(), GetPing(),
+--     SetShowFps(bool), SetShowPing(bool), SetShowNet(bool), GetFps(), GetPing(), GetNet(),
 --     AddToggle(target) -> { Button, Refresh(), Remove() },
 --     RemoveToggle(handle), ClearToggles(), SetToggleTargets(list)
 --   }
@@ -8387,13 +8389,9 @@ function Skibidi.CreateStatusHUD(Options)
 	local fpsGood, fpsOk = Options.FpsGood or 55, Options.FpsOk or 30
 	local pingGood, pingOk = Options.PingGood or 80, Options.PingOk or 150
 	local updateRate = math.max(Options.UpdateRate or 0.5, 0.05)
-	local GAP = 6 -- gap between chips / buttons
-	local PAD_X, PAD_Y = 12, 7
-	local LIST_GAP = 6 -- vertical gap between header / stats / toggler
-	-- Same heights as the rest of the library: rows/buttons use RowHeight,
-	-- the title bar uses the panel header's HeaderHeight.
-	local HEADER_H, RULE_H, STATS_H = Theme.HeaderHeight, 1, Theme.RowHeight
-	local CELL_H = Theme.RowHeight -- toggle button height
+	local GAP, PAD_X = 6, 9
+	local CELL_H, RULE_H = Theme.RowHeight, 1
+	local showNet = Options.ShowNet ~= false
 
 	local function parseSize(s)
 		if typeof(s) == "Vector2" then
@@ -8553,16 +8551,8 @@ function Skibidi.CreateStatusHUD(Options)
 	Content.BorderSizePixel = 0
 	Content.ZIndex = 2
 	Content.Parent = Card
-	MakePadding(Content, PAD_X, PAD_X, PAD_Y, PAD_Y)
-	-- Everything sits on one axis, centred both ways. The card's height is
-	-- computed from its contents (see relayout) rather than auto-sized.
-	MakeListLayout(
-		Content,
-		Enum.FillDirection.Vertical,
-		LIST_GAP,
-		Enum.HorizontalAlignment.Center,
-		Enum.VerticalAlignment.Center
-	)
+	MakePadding(Content, PAD_X, PAD_X, 2, 2)
+	MakeListLayout(Content, Enum.FillDirection.Horizontal, GAP, Enum.HorizontalAlignment.Center, Enum.VerticalAlignment.Center)
 
 	-- Entrance pop, on the card so the shadow does not fight it.
 	local PopScale = Instance.new("UIScale")
@@ -8572,65 +8562,41 @@ function Skibidi.CreateStatusHUD(Options)
 
 	local api = {}
 
-	-- ── Header: title + subtitle, centred ────────
-	local Header = Instance.new("Frame")
-	Header.Name = "Header"
-	Header.LayoutOrder = 1
-	Header.Size = UDim2.new(1, 0, 0, HEADER_H)
-	Header.BackgroundTransparency = 1
-	Header.BorderSizePixel = 0
-	Header.ZIndex = 2
-	Header.Parent = Content
-	MakeListLayout(
-		Header,
-		Enum.FillDirection.Horizontal,
-		8,
-		Enum.HorizontalAlignment.Center,
-		Enum.VerticalAlignment.Center
-	)
+	local function inlineLabel(name, order, font, size, color)
+		local label = Instance.new("TextLabel", Content)
+		label.Name = name
+		label.LayoutOrder = order
+		label.BackgroundTransparency = 1
+		label.Font = font
+		label.TextSize = size
+		label.TextColor3 = color
+		label.TextTruncate = Enum.TextTruncate.AtEnd
+		label.ZIndex = 3
+		return label
+	end
 
-	local TitleLabel = Instance.new("TextLabel")
-	TitleLabel.LayoutOrder = 2
-	TitleLabel.AutomaticSize = Enum.AutomaticSize.X
-	TitleLabel.Size = UDim2.new(0, 0, 1, 0)
-	TitleLabel.BackgroundTransparency = 1
-	TitleLabel.Font = Theme.FontBold
-	TitleLabel.TextSize = titleSz
-	TitleLabel.TextColor3 = Theme.TextPrimary
-	TitleLabel.TextXAlignment = Enum.TextXAlignment.Center
-	TitleLabel.TextYAlignment = Enum.TextYAlignment.Center
-	TitleLabel.TextTruncate = Enum.TextTruncate.AtEnd
-	TitleLabel.ZIndex = 3
-	TitleLabel.Parent = Header
-	local TitleLimit = Instance.new("UISizeConstraint")
-	TitleLimit.MaxSize = Vector2.new(1000, 1000)
-	TitleLimit.Parent = TitleLabel
-
-	local SubPill = Instance.new("Frame")
-	SubPill.LayoutOrder = 3
-	SubPill.AutomaticSize = Enum.AutomaticSize.X
-	SubPill.Size = UDim2.new(0, 0, 0, 16)
-	SubPill.BackgroundColor3 = Theme.Bg2
-	SubPill.BackgroundTransparency = surfaceAlpha(0.15)
-	SubPill.BorderSizePixel = 0
-	SubPill.ZIndex = 3
-	SubPill.Parent = Header
-	MakeCorner(SubPill, UDim.new(1, 0))
-	MakeEdge(SubPill, AccentDim, 1)
-	MakeGloss(SubPill, 0.10)
-	MakePadding(SubPill, 7, 7, 0, 0)
-
-	local SubLabel = Instance.new("TextLabel")
-	SubLabel.AutomaticSize = Enum.AutomaticSize.X
-	SubLabel.Size = UDim2.new(0, 0, 1, 0)
-	SubLabel.BackgroundTransparency = 1
-	SubLabel.Font = Theme.FontMedium
-	SubLabel.TextSize = subSz
-	SubLabel.TextColor3 = Theme.TextMuted
-	SubLabel.TextXAlignment = Enum.TextXAlignment.Center
-	SubLabel.TextYAlignment = Enum.TextYAlignment.Center
-	SubLabel.ZIndex = 4
-	SubLabel.Parent = SubPill
+	local TitleLabel = inlineLabel("Title", 1, Theme.FontBold, titleSz, source and Accent or Theme.TextPrimary)
+	local SubLabel = inlineLabel("Subtitle", 2, Theme.FontMedium, subSz, Theme.TextMuted)
+	if source then
+		MakePadding(TitleLabel, 0, 14, 0, 0)
+		local open = Instance.new("TextButton", TitleLabel)
+		open.Name = "OpenPanel"
+		open.Size = UDim2.new(1, 14, 1, 0)
+		open.BackgroundTransparency = 1
+		open.Text = "↗"
+		open.Font = Theme.FontIcon
+		open.TextSize = 14
+		open.TextColor3 = Accent
+		open.TextXAlignment = Enum.TextXAlignment.Right
+		open.ZIndex = 4
+		AttachTooltip(open, "Open panel")
+		open.Activated:Connect(function()
+			if livePanel(source) then
+				source.SetVisible(true)
+				source.SetMinimized(false)
+			end
+		end)
+	end
 
 	local function makeRule(parent, order)
 		local R = Instance.new("Frame")
@@ -8652,175 +8618,82 @@ function Skibidi.CreateStatusHUD(Options)
 		g.Parent = R
 		return R
 	end
-	local HeaderRule = makeRule(Content, 2)
-
-	-- ── Stats row ───────────────────────────────────────────
-	local StatsRow = Instance.new("Frame")
-	StatsRow.Name = "Stats"
-	StatsRow.LayoutOrder = 3
-	StatsRow.Size = UDim2.new(1, 0, 0, STATS_H)
-	StatsRow.BackgroundTransparency = 1
-	StatsRow.BorderSizePixel = 0
-	StatsRow.ZIndex = 2
-	StatsRow.Parent = Content
-	MakeListLayout(
-		StatsRow,
-		Enum.FillDirection.Horizontal,
-		GAP,
-		Enum.HorizontalAlignment.Center,
-		Enum.VerticalAlignment.Center
-	)
-
 	local stats = {}
-	local function makeStat(order, caption, sample)
-		local Chip = Instance.new("Frame")
-		Chip.Name = "Stat"
-		Chip.LayoutOrder = order
-		Chip.BackgroundColor3 = Theme.Bg2
-		Chip.BackgroundTransparency = surfaceAlpha(0.36)
-		Chip.BorderSizePixel = 0
-		Chip.ZIndex = 2
-		Chip.Parent = StatsRow
-		MakeCorner(Chip, UDim.new(0, Theme.CornerRadiusXs))
-		MakeEdge(Chip, AccentDim, 1)
-		MakeGloss(Chip, 0.10)
-
-		-- The dot, caption and value are one centred group, so the content
-		-- sits in the middle of the chip whatever its width. The value has a
-		-- fixed width so the group does not shift as the numbers change.
-		local Group = Instance.new("Frame")
-		Group.AnchorPoint = Vector2.new(0.5, 0.5)
-		Group.Position = UDim2.new(0.5, 0, 0.5, 0)
-		Group.Size = UDim2.new(0, 0, 1, 0)
-		Group.AutomaticSize = Enum.AutomaticSize.X
-		Group.BackgroundTransparency = 1
-		Group.ZIndex = 3
-		Group.Parent = Chip
-		MakeListLayout(
-			Group,
-			Enum.FillDirection.Horizontal,
-			6,
-			Enum.HorizontalAlignment.Center,
-			Enum.VerticalAlignment.Center
-		)
-
-		local Dot = Instance.new("Frame")
-		Dot.LayoutOrder = 1
-		Dot.Size = UDim2.new(0, 6, 0, 6)
-		Dot.BackgroundColor3 = Accent
-		Dot.BorderSizePixel = 0
-		Dot.ZIndex = 4
-		Dot.Parent = Group
-		MakeCorner(Dot, UDim.new(1, 0))
-
-		local Key = Instance.new("TextLabel")
-		Key.LayoutOrder = 2
-		Key.AutomaticSize = Enum.AutomaticSize.X
-		Key.Size = UDim2.new(0, 0, 0, 18)
-		Key.BackgroundTransparency = 1
-		Key.Font = Theme.FontMedium
-		Key.TextSize = Theme.SmallSize
-		Key.TextColor3 = Theme.TextMuted
-		Key.TextXAlignment = Enum.TextXAlignment.Center
-		Key.TextYAlignment = Enum.TextYAlignment.Center
-		Key.ZIndex = 4
-		Key.Parent = Group
-		SetText(Key, caption)
-
-		local Val = Instance.new("TextLabel")
-		Val.LayoutOrder = 3
-		Val.Size = UDim2.new(0, math.ceil(measure(sample, Theme.BodySize, Theme.FontBold)) + 2, 0, 18)
-		Val.BackgroundTransparency = 1
-		Val.Font = Theme.FontBold
-		Val.TextSize = Theme.BodySize
-		Val.TextColor3 = Theme.AccentSec
-		Val.TextXAlignment = Enum.TextXAlignment.Center
-		Val.TextYAlignment = Enum.TextYAlignment.Center
-		Val.Text = "--"
-		Val.ZIndex = 4
-		Val.Parent = Group
-
-		return { Chip = Chip, Dot = Dot, Val = Val, Color = nil }
+	local function makeStat(name, order, caption, sample)
+		local label = inlineLabel(name, order, Theme.FontMedium, Theme.SmallSize, Theme.AccentSec)
+		local stat = { Val = label, Caption = caption, Sample = sample, Reading = "--" }
+		stats[name] = stat
+		return stat
 	end
-	stats.fps = makeStat(1, Options.FpsLabel or "FPS", "888")
-	stats.ping = makeStat(2, Options.PingLabel or "PING", "888ms")
-
+	makeStat("fps", 3, Options.FpsLabel or "FPS", "144")
+	makeStat("ping", 4, Options.PingLabel or "PING", "180ms")
+	makeStat("net", 5, Options.NetLabel or "NET", "999 kB/s")
+	local function paintReading(stat, text)
+		stat.Reading = text
+		stat.Val.Text = TranslateText(stat.Caption) .. " " .. text
+	end
 	local function relayoutStats()
-		stats.fps.Chip.Visible = showFps
-		stats.ping.Chip.Visible = showPing
-		local n = (showFps and 1 or 0) + (showPing and 1 or 0)
-		StatsRow.Visible = n > 0
-		if n == 0 then
-			return
-		end
-		local size = UDim2.new(1 / n, -(GAP * (n - 1)) / n, 1, 0)
-		stats.fps.Chip.Size = size
-		stats.ping.Chip.Size = size
+		stats.fps.Val.Visible = showFps
+		stats.ping.Val.Visible = showPing
+		stats.net.Val.Visible = showNet
 	end
 
-	-- ── Layout: width, title limits, header visibility ──────
-	local baseW = 560
-	local togglerSection, togglerGrid, relayoutToggles -- built on demand
+	local baseW = 500
+	local togglerSection, togglerGrid, relayoutToggles
 	local togglerCaption = false
-
-	local function headerShown()
-		return titleRaw ~= "" or subRaw ~= ""
-	end
-
-	local function computeWidth()
-		if fixedW then
-			return math.max(fixedW, 120)
-		end
-		local tw = measure(TitleLabel.Text, titleSz, Theme.FontBold)
-		local sw = SubLabel.Text ~= "" and (measure(SubLabel.Text, subSz, Theme.FontMedium) + 14 + 8) or 0
-		local need = PAD_X * 2 + (TitleLabel.Text ~= "" and (tw + 4) or 0) + sw
-		return math.clamp(math.ceil(need), 560, 920)
-	end
+	local more = Instance.new("TextButton", Content)
+	more.Name = "Targets"
+	more.LayoutOrder = 6
+	more.Text = "⋯"
+	more.Font = Theme.FontIcon
+	more.TextSize = 16
+	more.TextColor3 = Accent
+	more.BackgroundTransparency = 1
+	more.Size = UDim2.new(0, 18, 1, 0)
+	more.Visible = false
+	more.ZIndex = 3
+	more.Activated:Connect(function()
+		if togglerSection then togglerSection.Visible = not togglerSection.Visible end
+	end)
 
 	local function relayout()
+		if relayoutToggles then relayoutToggles() end
+		local cells = {}
+		local function add(label, width)
+			if label.Visible then table.insert(cells, {label, math.ceil(width)}) end
+		end
 		TitleLabel.Visible = TitleLabel.Text ~= ""
-		SubPill.Visible = SubLabel.Text ~= ""
-		Header.Visible = headerShown()
-
-		baseW = computeWidth()
-
-		-- A long title truncates inside the card instead of spilling out.
-		local subW = SubPill.Visible and (measure(SubLabel.Text, subSz, Theme.FontMedium) + 14 + 8) or 0
-		local avail = baseW - PAD_X * 2 - subW - 2
-		TitleLimit.MaxSize = Vector2.new(math.max(avail, 20), 1000)
-
-		-- The toggler lays itself out first: whether it shows, and how tall
-		-- it is, decide the rule and the card height below.
-		local togglerH = 0
-		if relayoutToggles then
-			togglerH = relayoutToggles()
+		SubLabel.Visible = SubLabel.Text ~= ""
+		add(TitleLabel, measure(TitleLabel.Text, titleSz, Theme.FontBold) + (source and 18 or 4))
+		add(SubLabel, measure(SubLabel.Text, subSz, Theme.FontMedium) + 4)
+		for _, name in ipairs({"fps", "ping", "net"}) do
+			local stat = stats[name]
+			paintReading(stat, stat.Reading)
+			add(stat.Val, measure(TranslateText(stat.Caption) .. " " .. stat.Sample, Theme.SmallSize, Theme.FontMedium) + 4)
 		end
-		local togglerShown = togglerSection and togglerSection.Visible or false
-		HeaderRule.Visible = headerShown() and (StatsRow.Visible or togglerShown)
-
-		-- Card height = what is actually showing + gaps + padding, so the
-		-- contents fill the card with nothing left over above or below.
-		local parts = {}
-		if Header.Visible then
-			table.insert(parts, HEADER_H)
+		add(more, 18)
+		local spacing = PAD_X * 2 + math.max(0, #cells - 1) * GAP
+		local total = 0
+		for _, cell in ipairs(cells) do total += cell[2] end
+		baseW = fixedW and math.max(fixedW, 120) or math.clamp(total + spacing, 500, 800)
+		if not fixedW then
+			baseW = math.min(baseW, math.max(120, math.floor(screenSize().X / math.max(ScaleObj.Scale or 1, 0.01)) - 12))
 		end
-		if HeaderRule.Visible then
-			table.insert(parts, RULE_H)
+		local room = math.max(0, baseW - spacing)
+		for _, cell in ipairs(cells) do
+			if total > room and (cell[1] == SubLabel or cell[1] == TitleLabel) then
+				local trim = math.min(total - room, math.max(0, cell[2] - 40))
+				cell[2] -= trim
+				total -= trim
+			end
 		end
-		if StatsRow.Visible then
-			table.insert(parts, STATS_H)
+		local scale = math.min(1, room / math.max(total, 1))
+		for _, cell in ipairs(cells) do
+			cell[1].Size = UDim2.new(0, math.floor(cell[2] * scale), 1, 0)
 		end
-		if togglerShown then
-			table.insert(parts, togglerH)
-		end
-		local h = PAD_Y * 2
-		for i, v in ipairs(parts) do
-			h = h + v + (i > 1 and LIST_GAP or 0)
-		end
-		h = math.max(h, 30)
-
-		Root.Size = UDim2.new(0, baseW, 0, fixedH or h)
+		Root.Size = UDim2.fromOffset(baseW, fixedH or 30)
 	end
+	BindLang(Card, relayout)
 
 	local function setTitleText(raw)
 		titleRaw = raw
@@ -8846,13 +8719,12 @@ function Skibidi.CreateStatusHUD(Options)
 		local inv = 1 / math.max(k, 0.01)
 		local nt = math.clamp(math.floor(Theme.TitleSize * inv + 0.5), 1, 100)
 		local ns = math.clamp(math.floor(Theme.CaptionSize * inv + 0.5), 1, 100)
-		SubPill.Size = UDim2.new(0, 0, 0, math.floor(16 * inv + 0.5))
 		if nt ~= titleSz or ns ~= subSz then
 			titleSz, subSz = nt, ns
 			TitleLabel.TextSize = titleSz
 			SubLabel.TextSize = subSz
-			relayout()
 		end
+		relayout()
 	end
 	Gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(applyScale)
 
@@ -8920,7 +8792,12 @@ function Skibidi.CreateStatusHUD(Options)
 		togglerSection.BorderSizePixel = 0
 		togglerSection.ZIndex = 2
 		togglerSection.Visible = false
-		togglerSection.Parent = Content
+		togglerSection.Parent = Root
+		togglerSection.Position = UDim2.new(0, 0, 1, 4)
+		togglerSection.BackgroundTransparency = surfaceAlpha(0.04)
+		togglerSection.BackgroundColor3 = Theme.Bg1
+		togglerSection.ZIndex = 8
+		MakeCorner(togglerSection, UDim.new(0, Theme.CornerRadiusSmall))
 		MakeListLayout(
 			togglerSection,
 			Enum.FillDirection.Vertical,
@@ -8966,8 +8843,9 @@ function Skibidi.CreateStatusHUD(Options)
 
 		relayoutToggles = function()
 			local n = #entries
-			togglerSection.Visible = n > 0
+			more.Visible = n > 0
 			if n == 0 then
+				togglerSection.Visible = false
 				return 0
 			end
 			local cols = togglerOpts.Columns or (n >= 3 and 3 or n)
@@ -9029,15 +8907,6 @@ function Skibidi.CreateStatusHUD(Options)
 			Enum.VerticalAlignment.Center
 		)
 
-		local Dot = Instance.new("Frame")
-		Dot.LayoutOrder = 1
-		Dot.Size = UDim2.new(0, 6, 0, 6)
-		Dot.BackgroundColor3 = Theme.TextMuted
-		Dot.BorderSizePixel = 0
-		Dot.ZIndex = 5
-		Dot.Parent = Group
-		MakeCorner(Dot, UDim.new(1, 0))
-
 		local IconLbl
 		if d.Icon then
 			IconLbl = MakeIcon(Group, d.Icon, 14, Theme.TextPrimary, 5)
@@ -9075,17 +8944,15 @@ function Skibidi.CreateStatusHUD(Options)
 			end
 			e.Alive, e.On = alive, on
 			local bg = on and Mix(Theme.Bg2, Accent, 0.18) or Theme.Bg2
-			local dot = on and Accent or Theme.TextMuted
 			local txt = on and Theme.ActiveTabText or (alive and Theme.TextPrimary or Theme.TextMuted)
 			local edgeColor = on and Accent or EdgeRest()
 			local edgeAlpha = on and 0 or (Theme.StrokeAlpha or 0.34)
 			if animate then
 				TweenService:Create(Btn, TweenFast, { BackgroundColor3 = bg }):Play()
-				TweenService:Create(Dot, TweenFast, { BackgroundColor3 = dot }):Play()
 				TweenService:Create(Label, TweenFast, { TextColor3 = txt }):Play()
 				TweenService:Create(edge, TweenFast, { Color = edgeColor, Transparency = edgeAlpha }):Play()
 			else
-				Btn.BackgroundColor3, Dot.BackgroundColor3, Label.TextColor3 = bg, dot, txt
+				Btn.BackgroundColor3, Label.TextColor3 = bg, txt
 				edge.Color, edge.Transparency = edgeColor, edgeAlpha
 			end
 			if IconLbl then
@@ -9156,7 +9023,7 @@ function Skibidi.CreateStatusHUD(Options)
 	end
 
 	-- ── Sampling ────────────────────────────────────────────
-	local fpsNow, pingNow = 0, nil
+	local fpsNow, pingNow, netNow = 0, nil, nil
 
 	local function readPing()
 		local ok, v = pcall(function()
@@ -9188,12 +9055,11 @@ function Skibidi.CreateStatusHUD(Options)
 	end
 
 	local function setStat(stat, kind, text, v)
-		stat.Val.Text = text
-		local textColor, dotColor = statusColor(kind, v)
+		paintReading(stat, text)
+		local textColor = statusColor(kind, v)
 		if stat.Color ~= textColor then
 			stat.Color = textColor
 			TweenService:Create(stat.Val, TweenFast, { TextColor3 = textColor }):Play()
-			TweenService:Create(stat.Dot, TweenFast, { BackgroundColor3 = dotColor }):Play()
 		end
 	end
 
@@ -9218,6 +9084,17 @@ function Skibidi.CreateStatusHUD(Options)
 			if pingNow then
 				setStat(stats.ping, "ping", math.min(math.floor(pingNow + 0.5), 9999) .. "ms", pingNow)
 			end
+		end
+		if showNet then
+			local ok, rate = pcall(function()
+				return StatsService.DataReceiveKbps + StatsService.DataSendKbps
+			end)
+			netNow = ok and rate or nil
+			local text = "--"
+			if netNow then
+				text = rate >= 1000 and ("%.1f MB/s"):format(rate / 1000) or ("%.0f kB/s"):format(rate)
+			end
+			paintReading(stats.net, text)
 		end
 		for _, e in ipairs(entries) do
 			e.Refresh()
@@ -9419,6 +9296,12 @@ function Skibidi.CreateStatusHUD(Options)
 		relayoutStats()
 		relayout()
 	end
+	api.SetShowNet = function(on)
+		showNet = on == true
+		relayoutStats()
+		relayout()
+	end
+	api.GetNet = function() return netNow end
 	api.GetFps = function()
 		return fpsNow
 	end
@@ -9457,7 +9340,8 @@ function Skibidi.CreateStatusHUD(Options)
 	local tg = Options.Toggler
 	local initial
 	if tg == true then
-		initial = source and { source } or {}
+		-- The linked title already opens the attached panel.
+		initial = (titleRaw == "" and source) and { source } or nil
 	elseif type(tg) == "table" then
 		if tg.Gui ~= nil or tg.Target ~= nil or tg.Get ~= nil then
 			initial = { tg } -- a single panel / descriptor
