@@ -467,34 +467,34 @@ local Theme = {
 	-- Surface opacity is chosen at construction time.
 	Transparent = true,
 	-- Surfaces
-	Bg0 = Color3.fromRGB(12, 12, 12),
-	Bg1 = Color3.fromRGB(18, 18, 18),
-	Bg2 = Color3.fromRGB(26, 26, 26),
-	Bg3 = Color3.fromRGB(20, 19, 15),
+	Bg0 = Color3.fromRGB(20, 18, 16),
+	Bg1 = Color3.fromRGB(27, 25, 22),
+	Bg2 = Color3.fromRGB(42, 38, 33),
+	Bg3 = Color3.fromRGB(32, 29, 25),
 
 	-- Accent  (original amber default)
 	Accent = Color3.fromRGB(220, 160, 60),
-	AccentDim = Color3.fromRGB(100, 72, 28),
-	AccentSec = Color3.fromRGB(255, 200, 90),
+	AccentDim = Color3.fromRGB(123, 95, 57),
+	AccentSec = Color3.fromRGB(241, 199, 131),
 
 	-- Toggle
-	ToggleOff = Color3.fromRGB(38, 34, 26),
-	ToggleOn = Color3.fromRGB(180, 120, 40),
-	Knob = Color3.fromRGB(255, 220, 140),
+	ToggleOff = Color3.fromRGB(65, 59, 50),
+	ToggleOn = Color3.fromRGB(169, 116, 43),
+	Knob = Color3.fromRGB(250, 232, 202),
 
 	-- Interaction
-	Hover = Color3.fromRGB(32, 30, 24),
+	Hover = Color3.fromRGB(56, 49, 40),
 	ToggleW = 32,
 	ToggleH = 16,
 	KnobSz = 12,
 
 	-- Text
-	TextPrimary = Color3.fromRGB(235, 215, 170),
-	TextMuted = Color3.fromRGB(100, 85, 60),
-	ActiveTabText = Color3.fromRGB(255, 255, 225),
+	TextPrimary = Color3.fromRGB(240, 235, 226),
+	TextMuted = Color3.fromRGB(183, 173, 157),
+	ActiveTabText = Color3.fromRGB(255, 244, 224),
 
 	-- Input
-	InputBg = Color3.fromRGB(14, 13, 10),
+	InputBg = Color3.fromRGB(24, 22, 19),
 
 	-- Sizing
 	HeaderHeight = 36,
@@ -519,10 +519,10 @@ local Theme = {
 	CaptionSize = 11,
 
 	-- ── Semantic colours (notifications, badges, status dots) ──
-	Success = Color3.fromRGB(70, 200, 120),
-	Warning = Color3.fromRGB(240, 180, 60),
-	Danger = Color3.fromRGB(230, 75, 75),
-	Info = Color3.fromRGB(80, 160, 240),
+	Success = Color3.fromRGB(154, 195, 150),
+	Warning = Color3.fromRGB(237, 185, 91),
+	Danger = Color3.fromRGB(229, 145, 128),
+	Info = Color3.fromRGB(155, 185, 202),
 
 	-- ── Decoration switches ────────────────────────────────────
 	-- Every one of these can be turned off individually if a game's
@@ -3351,7 +3351,7 @@ function Skibidi.CreatePanel(Options)
 		sf.Visible = (i == 1)
 		sf.Parent = Frame
 		MakePadding(sf, Theme.Padding, Theme.Padding, Theme.Padding, Theme.Padding)
-		MakeListLayout(sf, Enum.FillDirection.Vertical, 9)
+		MakeListLayout(sf, Enum.FillDirection.Vertical, 6)
 		tabFrames[i] = sf
 	end
 
@@ -4479,7 +4479,7 @@ function Skibidi.CreateSection(Parent, Options)
 	Content.LayoutOrder = 2
 	Content.ClipsDescendants = false
 	MakePadding(Content, 10, 10, 6, 10)
-	MakeListLayout(Content, Enum.FillDirection.Vertical, 8)
+	MakeListLayout(Content, Enum.FillDirection.Vertical, 6)
 
 	-- Open/close state
 	local isOpen = startOpen
@@ -8458,7 +8458,9 @@ function Skibidi.CreateStatusHUD(Options)
 	-- auto-scale), which shrinks everything on smaller screens while the
 	-- panel stays at 1x. These are counter-scaled in applyScale so the
 	-- heading renders at the same on-screen size as the panel's.
-	local titleSz, subSz = Theme.TitleSize, Theme.CaptionSize
+	local headingSize, subtitleSize = Theme.TitleSize + 3, Theme.CaptionSize + 2
+	local statSize = Theme.SmallSize + 4
+	local titleSz, subSz = headingSize, subtitleSize
 
 	-- ── ScreenGui ───────────────────────────────────────────
 	local Gui = Instance.new("ScreenGui")
@@ -8620,7 +8622,7 @@ function Skibidi.CreateStatusHUD(Options)
 	end
 	local stats = {}
 	local function makeStat(name, order, caption, sample)
-		local label = inlineLabel(name, order, Theme.FontMedium, Theme.SmallSize, Theme.AccentSec)
+		local label = inlineLabel(name, order, Theme.FontMedium, statSize, Theme.AccentSec)
 		local stat = { Val = label, Caption = caption, Sample = sample, Reading = "--" }
 		stats[name] = stat
 		return stat
@@ -8669,7 +8671,7 @@ function Skibidi.CreateStatusHUD(Options)
 		for _, name in ipairs({"fps", "ping", "net"}) do
 			local stat = stats[name]
 			paintReading(stat, stat.Reading)
-			add(stat.Val, measure(TranslateText(stat.Caption) .. " " .. stat.Sample, Theme.SmallSize, Theme.FontMedium) + 4)
+			add(stat.Val, measure(TranslateText(stat.Caption) .. " " .. stat.Sample, statSize, Theme.FontMedium) + 4)
 		end
 		add(more, 18)
 		local spacing = PAD_X * 2 + math.max(0, #cells - 1) * GAP
@@ -8691,7 +8693,7 @@ function Skibidi.CreateStatusHUD(Options)
 		for _, cell in ipairs(cells) do
 			cell[1].Size = UDim2.new(0, math.floor(cell[2] * scale), 1, 0)
 		end
-		Root.Size = UDim2.fromOffset(baseW, fixedH or 30)
+		Root.Size = UDim2.fromOffset(baseW, fixedH or 50)
 	end
 	BindLang(Card, relayout)
 
@@ -8717,8 +8719,8 @@ function Skibidi.CreateStatusHUD(Options)
 
 		-- Counter-scale the heading so it matches the panel's on-screen size.
 		local inv = 1 / math.max(k, 0.01)
-		local nt = math.clamp(math.floor(Theme.TitleSize * inv + 0.5), 1, 100)
-		local ns = math.clamp(math.floor(Theme.CaptionSize * inv + 0.5), 1, 100)
+		local nt = math.clamp(math.floor(headingSize * inv + 0.5), 1, 100)
+		local ns = math.clamp(math.floor(subtitleSize * inv + 0.5), 1, 100)
 		if nt ~= titleSz or ns ~= subSz then
 			titleSz, subSz = nt, ns
 			TitleLabel.TextSize = titleSz
