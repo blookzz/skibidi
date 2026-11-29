@@ -464,34 +464,34 @@ end
 -- ============================================================
 local Theme = {
 	-- Surfaces
-	Bg0 = Color3.fromRGB(12, 12, 12),
-	Bg1 = Color3.fromRGB(18, 18, 18),
-	Bg2 = Color3.fromRGB(26, 26, 26),
-	Bg3 = Color3.fromRGB(20, 19, 15),
+	Bg0 = Color3.fromRGB(21, 23, 26),
+	Bg1 = Color3.fromRGB(26, 28, 32),
+	Bg2 = Color3.fromRGB(35, 38, 43),
+	Bg3 = Color3.fromRGB(30, 32, 36),
 
 	-- Accent  (gold default — swap to any Color3)
-	Accent = Color3.fromRGB(220, 160, 60),
-	AccentDim = Color3.fromRGB(100, 72, 28),
-	AccentSec = Color3.fromRGB(255, 200, 90),
+	Accent = Color3.fromRGB(221, 179, 112),
+	AccentDim = Color3.fromRGB(76, 70, 60),
+	AccentSec = Color3.fromRGB(238, 205, 151),
 
 	-- Toggle
-	ToggleOff = Color3.fromRGB(38, 34, 26),
-	ToggleOn = Color3.fromRGB(180, 120, 40),
-	Knob = Color3.fromRGB(255, 220, 140),
+	ToggleOff = Color3.fromRGB(70, 75, 82),
+	ToggleOn = Color3.fromRGB(157, 116, 57),
+	Knob = Color3.fromRGB(248, 245, 237),
 
 	-- Interaction
-	Hover = Color3.fromRGB(32, 30, 24),
+	Hover = Color3.fromRGB(44, 48, 54),
 	ToggleW = 40,
 	ToggleH = 20,
 	KnobSz = 16,
 
 	-- Text
-	TextPrimary = Color3.fromRGB(235, 215, 170),
-	TextMuted = Color3.fromRGB(100, 85, 60),
-	ActiveTabText = Color3.fromRGB(255, 255, 225),
+	TextPrimary = Color3.fromRGB(235, 236, 238),
+	TextMuted = Color3.fromRGB(162, 168, 177),
+	ActiveTabText = Color3.fromRGB(250, 247, 240),
 
 	-- Input
-	InputBg = Color3.fromRGB(14, 13, 10),
+	InputBg = Color3.fromRGB(23, 25, 28),
 
 	-- Sizing
 	HeaderHeight = 36,
@@ -525,21 +525,21 @@ local Theme = {
 	-- Every one of these can be turned off individually if a game's
 	-- performance budget is tight; nothing else in the library depends
 	-- on them being enabled.
-	Glow = true, -- soft accent bloom behind panels/controls
+	Glow = false, -- soft accent bloom behind panels/controls
 	GlowStrength = 0.82, -- transparency of the bloom (0 = solid, 1 = off)
-	AnimatedBorder = true, -- slowly rotating gradient on panel strokes
+	AnimatedBorder = false, -- slowly rotating gradient on panel strokes
 	BorderSpeed = 22, -- degrees per second for the above
 	Ripple = true, -- click ripple on buttons/rows
-	Shine = true, -- diagonal light sweep across hovered buttons
-	Grain = true, -- faint texture over large surfaces
+	Shine = false, -- diagonal light sweep across hovered buttons
+	Grain = false, -- faint texture over large surfaces
 	GrainStrength = 0.975, -- ImageTransparency of the texture layer
 	Blur = false, -- global 3D blur while any panel is open
-	Gloss = true, -- vertical light gradient over cards and rows
-	LitEdge = true, -- outlines that catch light along their top edge
-	StrokeAlpha = 0.34, -- resting transparency of those outlines
-	Stagger = true, -- staggered pop-in as rows are built
+	Gloss = false, -- vertical light gradient over cards and rows
+	LitEdge = false, -- outlines that catch light along their top edge
+	StrokeAlpha = 0.60, -- resting transparency of those outlines
+	Stagger = false, -- staggered pop-in as rows are built
 	Elevation = 0.38, -- panel drop-shadow strength (0 = pitch black)
-	Flow = true, -- travelling shimmer across progress fills
+	Flow = false, -- travelling shimmer across progress fills
 	FlowSpeed = 0.55, -- gradient offsets per second for the above
 
 	-- Gradient endpoints used for accent fills (slider fill, active tab,
@@ -567,21 +567,21 @@ Skibidi.Theme = Theme
 -- ============================================================
 local Presets = {
 	gold = {
-		Bg0 = Color3.fromRGB(12, 12, 12),
-		Bg1 = Color3.fromRGB(18, 18, 18),
-		Bg2 = Color3.fromRGB(26, 26, 26),
-		Bg3 = Color3.fromRGB(20, 19, 15),
-		Accent = Color3.fromRGB(220, 160, 60),
-		AccentDim = Color3.fromRGB(100, 72, 28),
-		AccentSec = Color3.fromRGB(255, 200, 90),
-		ToggleOff = Color3.fromRGB(38, 34, 26),
-		ToggleOn = Color3.fromRGB(180, 120, 40),
-		Knob = Color3.fromRGB(255, 220, 140),
-		Hover = Color3.fromRGB(32, 30, 24),
-		TextPrimary = Color3.fromRGB(235, 215, 170),
-		TextMuted = Color3.fromRGB(100, 85, 60),
-		ActiveTabText = Color3.fromRGB(255, 255, 225),
-		InputBg = Color3.fromRGB(14, 13, 10),
+		Bg0 = Color3.fromRGB(21, 23, 26),
+		Bg1 = Color3.fromRGB(26, 28, 32),
+		Bg2 = Color3.fromRGB(35, 38, 43),
+		Bg3 = Color3.fromRGB(30, 32, 36),
+		Accent = Color3.fromRGB(221, 179, 112),
+		AccentDim = Color3.fromRGB(76, 70, 60),
+		AccentSec = Color3.fromRGB(238, 205, 151),
+		ToggleOff = Color3.fromRGB(70, 75, 82),
+		ToggleOn = Color3.fromRGB(157, 116, 57),
+		Knob = Color3.fromRGB(248, 245, 237),
+		Hover = Color3.fromRGB(44, 48, 54),
+		TextPrimary = Color3.fromRGB(235, 236, 238),
+		TextMuted = Color3.fromRGB(162, 168, 177),
+		ActiveTabText = Color3.fromRGB(250, 247, 240),
+		InputBg = Color3.fromRGB(23, 25, 28),
 	},
 	midnight = {
 		Bg0 = Color3.fromRGB(10, 11, 16),
@@ -766,19 +766,6 @@ local function MakePadding(parent, l, r, t, b)
 	p.PaddingBottom = UDim.new(0, b or 0)
 	p.Parent = parent
 	return p
-end
-
--- Multiplicative vertical gradient: full colour at the top fading a touch
--- darker at the bottom. Because it multiplies the parent's (possibly
--- tweened) BackgroundColor3 it adds depth to any surface without
--- introducing new palette colours or fighting hover/state tweens.
-local function MakeSheen(parent, strength)
-	local g = Instance.new("UIGradient")
-	g.Rotation = 90
-	local k = 1 - (strength or 0.12)
-	g.Color = ColorSequence.new(Color3.new(1, 1, 1), Color3.new(k, k, k))
-	g.Parent = parent
-	return g
 end
 
 local function MakeListLayout(parent, dir, pad, ha, va)
@@ -970,10 +957,10 @@ end
 
 local function MakeEdge(parent, color, thickness, alpha)
 	local s = MakeStroke(parent, EdgeRest(color), thickness or 1)
+	s.Transparency = alpha or Theme.StrokeAlpha or 0.60
 	if not Theme.LitEdge then
 		return s
 	end
-	s.Transparency = alpha or Theme.StrokeAlpha or 0.34
 	local g = Instance.new("UIGradient")
 	g.Rotation = 90
 	g.Color = ColorSequence.new({
@@ -1044,6 +1031,8 @@ end
 local function MakeAnimatedStroke(parent, accent, thickness, speed)
 	local s = MakeStroke(parent, accent or Theme.Accent, thickness or 1.2)
 	if not Theme.AnimatedBorder then
+		s.Color = EdgeRest()
+		s.Transparency = Theme.StrokeAlpha
 		return s, nil
 	end
 	local a, b = AccentPair(accent)
@@ -2736,7 +2725,7 @@ function Skibidi.CreatePanel(Options)
 	local Accent, AccentDim
 	if Options.Variant then
 		local V = {
-			gold = { Color3.fromRGB(220, 160, 60), Color3.fromRGB(100, 72, 28) },
+			gold = { Presets.gold.Accent, Presets.gold.AccentDim },
 			blue = { Color3.fromRGB(60, 140, 220), Color3.fromRGB(30, 80, 160) },
 			green = { Color3.fromRGB(60, 200, 90), Color3.fromRGB(30, 140, 50) },
 			red = { Color3.fromRGB(220, 60, 60), Color3.fromRGB(160, 30, 30) },
@@ -2778,9 +2767,9 @@ function Skibidi.CreatePanel(Options)
 	Frame.Parent = Gui
 	MakeCorner(Frame, UDim.new(0, Theme.CornerRadius))
 	-- Border shimmers slowly around the panel when Theme.AnimatedBorder is
-	-- on; falls back to a plain accent stroke when it isn't.
+	-- on. Otherwise the panel uses the same quiet outline as the cards.
 	local FrameStroke = MakeAnimatedStroke(Frame, Accent, 1.4)
-	MakeGlass(Frame, 0.14)
+	MakeGloss(Frame, 0.14)
 	MakeGrain(Frame)
 
 	-- Drop shadow. The panel clips its descendants, so the shadow lives
@@ -2888,27 +2877,6 @@ function Skibidi.CreatePanel(Options)
 		end
 	end
 
-	-- Accent wash across the header: strongest on the left behind the
-	-- title, gone by the middle, so the title sits in its own pool of
-	-- colour without tinting the buttons on the right.
-	local HeaderWash = Instance.new("Frame")
-	HeaderWash.Size = UDim2.new(1, 0, 1, 0)
-	HeaderWash.BackgroundColor3 = Accent
-	HeaderWash.BorderSizePixel = 0
-	HeaderWash.ZIndex = 2
-	HeaderWash.Parent = Header
-	MakeCorner(HeaderWash, UDim.new(0, Theme.CornerRadius))
-	do
-		local g = Instance.new("UIGradient")
-		g.Rotation = 0
-		g.Transparency = NumberSequence.new({
-			NumberSequenceKeypoint.new(0.00, 0.86),
-			NumberSequenceKeypoint.new(0.42, 0.97),
-			NumberSequenceKeypoint.new(1.00, 1.00),
-		})
-		g.Parent = HeaderWash
-	end
-
 	local showDiscord = Options.Discord == true
 	local showSearch = Options.Search ~= false -- on unless explicitly disabled
 	local showScaler = Options.Scaler == true
@@ -2954,21 +2922,12 @@ function Skibidi.CreatePanel(Options)
 	TitleLabel.BackgroundTransparency = 1
 	TitleLabel.Font = Theme.FontBold
 	TitleLabel.TextSize = Theme.TitleSize
-	TitleLabel.TextColor3 = Theme.AccentSec
+	TitleLabel.TextColor3 = Theme.TextPrimary
 	TitleLabel.TextXAlignment = Enum.TextXAlignment.Left
 	TitleLabel.TextTruncate = Enum.TextTruncate.AtEnd
 	SetText(TitleLabel, Options.Title or "")
 	TitleLabel.ZIndex = 3
 	TitleLabel.Parent = Header
-
-	-- Title text carries the accent gradient so it doesn't read as flat.
-	do
-		local a, b = AccentPair(Accent)
-		local g = Instance.new("UIGradient")
-		g.Color = ColorSequence.new(Lighten(a, 0.28), Lighten(b, 0.12))
-		g.Rotation = 90
-		g.Parent = TitleLabel
-	end
 
 	-- Optional subtitle, rendered as a rounded muted pill after the title
 	-- Both are read back off the label rather than out of Options, so a
@@ -3053,8 +3012,8 @@ function Skibidi.CreatePanel(Options)
 	local AccentLine = Instance.new("Frame")
 	AccentLine.Size = UDim2.new(1, -20, 0, 1)
 	AccentLine.Position = UDim2.new(0, 10, 1, -1)
-	AccentLine.BackgroundColor3 = Lighten(Accent, 0.10)
-	AccentLine.BackgroundTransparency = 0.35
+	AccentLine.BackgroundColor3 = Theme.TextMuted
+	AccentLine.BackgroundTransparency = 0.84
 	AccentLine.BorderSizePixel = 0
 	AccentLine.ZIndex = 3
 	AccentLine.Parent = Header
@@ -3077,18 +3036,18 @@ function Skibidi.CreatePanel(Options)
 		B.Size = UDim2.new(0, 28, 0, 20)
 		B.AnchorPoint = Vector2.new(1, 0.5)
 		B.Position = UDim2.new(1, xOffset, 0.5, 0)
-		B.BackgroundColor3 = AccentDim
+		B.BackgroundColor3 = Theme.Bg2
 		B.BackgroundTransparency = 0.30
 		B.BorderSizePixel = 0
 		B.Font = Theme.FontIcon
 		B.TextSize = 16
-		B.TextColor3 = Theme.AccentSec
+		B.TextColor3 = Theme.TextPrimary
 		B.Text = glyph or ""
 		B.AutoButtonColor = false
 		B.ZIndex = 4
 		B.Parent = Header
 		MakeCorner(B, UDim.new(0, 7))
-		MakeEdge(B, Accent, 1, 0.55)
+		MakeEdge(B, AccentDim, 1)
 		MakeGloss(B, 0.18)
 		MakeRipple(B, Theme.AccentSec, 7)
 
@@ -3144,15 +3103,15 @@ function Skibidi.CreatePanel(Options)
 		DiscordBtn.Size = UDim2.new(0, 28, 0, 20)
 		DiscordBtn.AnchorPoint = Vector2.new(1, 0.5)
 		DiscordBtn.Position = UDim2.new(1, nextChipX(), 0.5, 0)
-		DiscordBtn.BackgroundColor3 = AccentDim
+		DiscordBtn.BackgroundColor3 = Theme.Bg2
 		DiscordBtn.BorderSizePixel = 0
 		DiscordBtn.Text = ""
 		DiscordBtn.AutoButtonColor = false
 		DiscordBtn.ZIndex = 4
 		DiscordBtn.Parent = Header
 		MakeCorner(DiscordBtn, UDim.new(0, 7))
-		MakeEdge(DiscordBtn, Accent, 1, 0.55)
-		MakeSheen(DiscordBtn, 0.16)
+		MakeEdge(DiscordBtn, AccentDim, 1)
+		MakeGloss(DiscordBtn, 0.16)
 		MakeRipple(DiscordBtn, Theme.AccentSec, 7)
 
 		local DiscordIcon = Instance.new("ImageLabel")
@@ -3161,7 +3120,7 @@ function Skibidi.CreatePanel(Options)
 		DiscordIcon.Position = UDim2.new(0.5, 0, 0.5, 0)
 		DiscordIcon.BackgroundTransparency = 1
 		DiscordIcon.Image = DISCORD_ICON_ID
-		DiscordIcon.ImageColor3 = Theme.AccentSec
+		DiscordIcon.ImageColor3 = Theme.TextPrimary
 		DiscordIcon.ScaleType = Enum.ScaleType.Fit
 		DiscordIcon.ZIndex = 5
 		DiscordIcon.Parent = DiscordBtn
@@ -3182,15 +3141,15 @@ function Skibidi.CreatePanel(Options)
 			DiscordIcon.ImageColor3 = Theme.Accent
 			task.delay(1, function()
 				if DiscordIcon and DiscordIcon.Parent then
-					DiscordIcon.ImageColor3 = Theme.AccentSec
+					DiscordIcon.ImageColor3 = Theme.TextPrimary
 				end
 			end)
 		end)
 		DiscordBtn.MouseEnter:Connect(function()
-			TweenService:Create(DiscordBtn, TweenFast, { BackgroundColor3 = Theme.ToggleOn }):Play()
+			TweenService:Create(DiscordBtn, TweenFast, { BackgroundColor3 = Theme.Hover }):Play()
 		end)
 		DiscordBtn.MouseLeave:Connect(function()
-			TweenService:Create(DiscordBtn, TweenFast, { BackgroundColor3 = AccentDim }):Play()
+			TweenService:Create(DiscordBtn, TweenFast, { BackgroundColor3 = Theme.Bg2 }):Play()
 		end)
 	end
 
@@ -3210,7 +3169,7 @@ function Skibidi.CreatePanel(Options)
 		SearchIcon.Position = UDim2.new(0.5, 0, 0.5, 0)
 		SearchIcon.BackgroundTransparency = 1
 		SearchIcon.Image = SEARCH_ICON_ID
-		SearchIcon.ImageColor3 = Theme.AccentSec
+		SearchIcon.ImageColor3 = Theme.TextPrimary
 		SearchIcon.ZIndex = 5
 		SearchIcon.Parent = SearchBtn
 
@@ -3273,7 +3232,7 @@ function Skibidi.CreatePanel(Options)
 		TabUnderline.Size = UDim2.new(1, -20, 0, 1)
 		TabUnderline.Position = UDim2.new(0, 10, 0, HEADER_H + TABBAR_H - 1)
 		TabUnderline.BackgroundColor3 = AccentDim
-		TabUnderline.BackgroundTransparency = 0.3
+		TabUnderline.BackgroundTransparency = 0.68
 		TabUnderline.BorderSizePixel = 0
 		TabUnderline.ZIndex = 2
 		TabUnderline.Parent = Frame
@@ -3301,13 +3260,8 @@ function Skibidi.CreatePanel(Options)
 			btn.ZIndex = 3
 			btn.Parent = TabBar
 			MakeCorner(btn, UDim.new(0, 7))
-			MakeEdge(btn, AccentDim, 1)
-			-- One gradient per tab, re-coloured on activation rather than
-			-- created and destroyed, so switching tabs allocates nothing.
-			local g = Instance.new("UIGradient")
-			g.Rotation = 90
-			g.Parent = btn
-			tabGrads[i] = g
+
+			tabGrads[i] = MakeGloss(btn, 0.10)
 			local fit = Instance.new("UITextSizeConstraint", btn)
 			fit.MaxTextSize = 12
 			fit.MinTextSize = 8
@@ -3370,7 +3324,7 @@ function Skibidi.CreatePanel(Options)
 		TabUnderline.Size = UDim2.new(0, 1, 1, -(HEADER_H + 10))
 		TabUnderline.Position = UDim2.new(0, RAIL_W, 0, HEADER_H + 5)
 		TabUnderline.BackgroundColor3 = AccentDim
-		TabUnderline.BackgroundTransparency = 0.3
+		TabUnderline.BackgroundTransparency = 0.68
 		TabUnderline.BorderSizePixel = 0
 		TabUnderline.ZIndex = 2
 		TabUnderline.Parent = Frame
@@ -3392,12 +3346,9 @@ function Skibidi.CreatePanel(Options)
 			btn.ZIndex = 3
 			btn.Parent = TabBar
 			MakeCorner(btn, UDim.new(0, 7))
-			MakeEdge(btn, AccentDim, 1)
+
 			MakePadding(btn, 12, 6, 0, 0)
-			local g = Instance.new("UIGradient")
-			g.Rotation = 90
-			g.Parent = btn
-			tabGrads[i] = g
+			tabGrads[i] = MakeGloss(btn, 0.10)
 			TabBtns[i] = btn
 		end
 
@@ -3448,7 +3399,7 @@ function Skibidi.CreatePanel(Options)
 		sf.BackgroundTransparency = 1
 		sf.BorderSizePixel = 0
 		sf.ScrollBarThickness = 4
-		sf.ScrollBarImageColor3 = Accent
+		sf.ScrollBarImageColor3 = Theme.TextMuted
 		sf.ScrollBarImageTransparency = 0.45
 		sf.ScrollingDirection = Enum.ScrollingDirection.Y
 		sf.AutomaticCanvasSize = Enum.AutomaticSize.Y
@@ -3457,7 +3408,7 @@ function Skibidi.CreatePanel(Options)
 		sf.Visible = (i == 1)
 		sf.Parent = Frame
 		MakePadding(sf, Theme.Padding, Theme.Padding, Theme.Padding, Theme.Padding)
-		MakeListLayout(sf, Enum.FillDirection.Vertical, 6)
+		MakeListLayout(sf, Enum.FillDirection.Vertical, 8)
 		tabFrames[i] = sf
 	end
 
@@ -3488,7 +3439,7 @@ function Skibidi.CreatePanel(Options)
 		end
 		for i, btn in ipairs(TabBtns) do
 			local on = (i == activeTab)
-			local bg = on and Theme.ToggleOn or Theme.Bg2
+			local bg = on and Mix(Theme.Bg2, Accent, 0.18) or Theme.Bg2
 			local text = on and Theme.ActiveTabText or Theme.TextMuted
 			if animate then
 				TweenService:Create(btn, TweenFast, { BackgroundColor3 = bg, TextColor3 = text }):Play()
@@ -3710,10 +3661,10 @@ function Skibidi.CreatePanel(Options)
 		SetMinimized(not isMinimized)
 	end)
 	MinBtn.MouseEnter:Connect(function()
-		TweenService:Create(MinBtn, TweenFast, { BackgroundColor3 = Theme.ToggleOn }):Play()
+		TweenService:Create(MinBtn, TweenFast, { BackgroundColor3 = Theme.Hover }):Play()
 	end)
 	MinBtn.MouseLeave:Connect(function()
-		TweenService:Create(MinBtn, TweenFast, { BackgroundColor3 = AccentDim }):Play()
+		TweenService:Create(MinBtn, TweenFast, { BackgroundColor3 = Theme.Bg2 }):Play()
 	end)
 
 	-- ── Search ─────────────────────────────────────────────
@@ -3797,8 +3748,8 @@ function Skibidi.CreatePanel(Options)
 		end
 		SearchBox.Visible = open
 		SearchBox.Text = ""
-		TweenService:Create(SearchIcon, TweenFast, { ImageColor3 = open and Theme.Accent or Theme.AccentSec }):Play()
-		TweenService:Create(SearchBtn, TweenFast, { BackgroundColor3 = open and Theme.ToggleOn or AccentDim }):Play()
+		TweenService:Create(SearchIcon, TweenFast, { ImageColor3 = open and Theme.Accent or Theme.TextPrimary }):Play()
+		TweenService:Create(SearchBtn, TweenFast, { BackgroundColor3 = open and AccentDim or Theme.Bg2 }):Play()
 
 		if open then
 			-- Deferred: focusing in the same frame the box becomes visible
@@ -3819,13 +3770,13 @@ function Skibidi.CreatePanel(Options)
 			SetSearchOpen(not searchOpen)
 		end)
 		SearchBtn.MouseEnter:Connect(function()
-			TweenService:Create(SearchBtn, TweenFast, { BackgroundColor3 = Theme.ToggleOn }):Play()
+			TweenService:Create(SearchBtn, TweenFast, { BackgroundColor3 = searchOpen and AccentDim or Theme.Hover }):Play()
 		end)
 		SearchBtn.MouseLeave:Connect(function()
 			if searchOpen then
 				return
 			end
-			TweenService:Create(SearchBtn, TweenFast, { BackgroundColor3 = AccentDim }):Play()
+			TweenService:Create(SearchBtn, TweenFast, { BackgroundColor3 = Theme.Bg2 }):Play()
 		end)
 		SearchBox:GetPropertyChangedSignal("Text"):Connect(function()
 			if searchOpen then
@@ -4260,7 +4211,7 @@ function Skibidi.CreatePanel(Options)
 		TweenService:Create(CloseBtn, TweenFast, { BackgroundColor3 = Color3.fromRGB(200, 60, 60) }):Play()
 	end)
 	CloseBtn.MouseLeave:Connect(function()
-		TweenService:Create(CloseBtn, TweenFast, { BackgroundColor3 = AccentDim }):Play()
+		TweenService:Create(CloseBtn, TweenFast, { BackgroundColor3 = Theme.Bg2 }):Play()
 	end)
 
 	-- ── Dragging ───────────────────────────────────────────
@@ -4563,7 +4514,7 @@ function Skibidi.CreateSection(Parent, Options)
 	TitleLbl.BackgroundTransparency = 1
 	TitleLbl.Font = Theme.FontMedium
 	TitleLbl.TextSize = Theme.SmallSize + 1
-	TitleLbl.TextColor3 = Theme.Accent
+	TitleLbl.TextColor3 = Theme.TextPrimary
 	TitleLbl.TextXAlignment = Enum.TextXAlignment.Left
 	SetText(TitleLbl, title)
 
@@ -4576,7 +4527,7 @@ function Skibidi.CreateSection(Parent, Options)
 	Arrow.BackgroundTransparency = 1
 	Arrow.Font = Theme.FontIcon
 	Arrow.TextSize = 14
-	Arrow.TextColor3 = Theme.AccentDim
+	Arrow.TextColor3 = Theme.TextMuted
 	Arrow.TextXAlignment = Enum.TextXAlignment.Center
 	Arrow.Text = "▼"
 
@@ -4584,8 +4535,8 @@ function Skibidi.CreateSection(Parent, Options)
 	local Divider = Instance.new("Frame", Wrapper)
 	Divider.Size = UDim2.new(1, -16, 0, 1)
 	Divider.Position = UDim2.new(0, 8, 0, 34)
-	Divider.BackgroundColor3 = Theme.Accent
-	Divider.BackgroundTransparency = 0.35
+	Divider.BackgroundColor3 = Theme.TextMuted
+	Divider.BackgroundTransparency = 0.78
 	Divider.BorderSizePixel = 0
 	Divider.LayoutOrder = 1
 	do
@@ -4618,12 +4569,11 @@ function Skibidi.CreateSection(Parent, Options)
 		TweenService:Create(
 			Arrow,
 			TweenMed,
-			{ Rotation = open and 180 or 0, TextColor3 = open and Theme.Accent or Theme.AccentDim }
+			{ Rotation = open and 180 or 0, TextColor3 = open and Theme.Accent or Theme.TextMuted }
 		):Play()
 		-- The accent bar stretching to full height is the cue that reads
 		-- from across the panel, well before the small chevron does.
 		TweenService:Create(AccentBar, TweenSpring, { Size = UDim2.new(0, 3, 0, open and 18 or 12) }):Play()
-		TweenService:Create(TitleLbl, TweenFast, { TextColor3 = open and Theme.AccentSec or Theme.Accent }):Play()
 		if SecIcon then
 			TweenService:Create(SecIcon, TweenFast, { ImageColor3 = open and Theme.AccentSec or Theme.Accent }):Play()
 		end
@@ -4721,8 +4671,7 @@ function Skibidi.CreateButton(Parent, Options)
 		BtnIcon = InlineIcon(Btn, Options.Icon, Options.IconSize or 14, iconRest, 6)
 	end
 
-	-- A hairline that grows out of the centre on hover. It gives the row
-	-- a focal point, which a uniform background tint never does.
+	-- The underline marks a button waiting for a second confirmation click.
 	local Underline = Instance.new("Frame")
 	Underline.AnchorPoint = Vector2.new(0.5, 1)
 	Underline.Position = UDim2.new(0.5, 0, 1, -1)
@@ -4738,16 +4687,8 @@ function Skibidi.CreateButton(Parent, Options)
 	BtnScale.Parent = Btn
 
 	local restColor = Options.Color or Theme.Bg2
-	local hoverColor = Color3.fromRGB(
-		math.min(restColor.R * 255 + 14, 255) / 255,
-		math.min(restColor.G * 255 + 14, 255) / 255,
-		math.min(restColor.B * 255 + 14, 255) / 255
-	)
-	local pressColor = Color3.fromRGB(
-		math.max(restColor.R * 255 - 8, 0) / 255,
-		math.max(restColor.G * 255 - 8, 0) / 255,
-		math.max(restColor.B * 255 - 8, 0) / 255
-	)
+	local hoverColor = Options.Color and Lighten(restColor, 0.055) or Theme.Hover
+	local pressColor = Darken(restColor, 0.03)
 
 	local disabled = false
 
@@ -4761,8 +4702,7 @@ function Skibidi.CreateButton(Parent, Options)
 			TweenService:Create(BtnIcon, TweenFast, { ImageColor3 = Theme.Accent }):Play()
 		end
 		TweenService:Create(BtnScale, TweenFast, { Scale = 1.02 }):Play()
-		TweenService:Create(RowEdge, TweenFast, { Color = Theme.Accent, Transparency = 0.05 }):Play()
-		TweenService:Create(Underline, TweenSpring, { Size = UDim2.new(0.5, 0, 0, 2) }):Play()
+		TweenService:Create(RowEdge, TweenFast, { Color = Theme.Accent, Transparency = 0.50 }):Play()
 		if RowGlow then
 			RowGlow.SetAlpha(0.78, TweenMed)
 		end
@@ -4777,7 +4717,7 @@ function Skibidi.CreateButton(Parent, Options)
 			TweenService:Create(BtnIcon, TweenFast, { ImageColor3 = iconRest }):Play()
 		end
 		TweenService:Create(BtnScale, TweenFast, { Scale = 1 }):Play()
-		TweenService:Create(RowEdge, TweenFast, { Color = EdgeRest(), Transparency = Theme.StrokeAlpha or 0.34 }):Play()
+		TweenService:Create(RowEdge, TweenFast, { Color = EdgeRest(), Transparency = Theme.StrokeAlpha or 0.60 }):Play()
 		TweenService:Create(Underline, TweenFast, { Size = UDim2.new(0, 0, 0, 2) }):Play()
 		if RowGlow then
 			RowGlow.SetAlpha(1, TweenMed)
@@ -4810,7 +4750,7 @@ function Skibidi.CreateButton(Parent, Options)
 		armed = false
 		armToken = armToken + 1
 		SetText(Btn, baseText)
-		TweenService:Create(RowEdge, TweenFast, { Color = EdgeRest(), Transparency = Theme.StrokeAlpha or 0.34 }):Play()
+		TweenService:Create(RowEdge, TweenFast, { Color = EdgeRest(), Transparency = Theme.StrokeAlpha or 0.60 }):Play()
 		TweenService:Create(Underline, TweenFast, { Size = UDim2.new(0, 0, 0, 2) }):Play()
 		if BtnIcon then
 			TweenService:Create(BtnIcon, TweenFast, { ImageColor3 = iconRest }):Play()
@@ -4861,7 +4801,7 @@ function Skibidi.CreateButton(Parent, Options)
 		end
 		TweenService:Create(RowBg, TweenFast, { BackgroundColor3 = restColor }):Play()
 		TweenService:Create(RowEdge, TweenFast, {
-			Transparency = disabled and 0.75 or (Theme.StrokeAlpha or 0.34),
+			Transparency = disabled and 0.75 or (Theme.StrokeAlpha or 0.60),
 			Color = EdgeRest(),
 		}):Play()
 		Underline.Size = UDim2.new(0, 0, 0, 2)
@@ -4920,7 +4860,7 @@ function Skibidi.CreateToggle(Parent, Options)
 	MakeGloss(Row, 0.10)
 	if state then
 		RowEdge.Color = Theme.Accent
-		RowEdge.Transparency = 0.18
+		RowEdge.Transparency = 0.72
 	end
 
 	local Lbl = Instance.new("TextLabel", Row)
@@ -5003,7 +4943,7 @@ function Skibidi.CreateToggle(Parent, Options)
 		-- be read at a glance without inspecting each switch.
 		TweenService:Create(RowEdge, TweenMed, {
 			Color = on and Theme.Accent or EdgeRest(),
-			Transparency = on and 0.18 or (Theme.StrokeAlpha or 0.34),
+			Transparency = on and 0.72 or (Theme.StrokeAlpha or 0.60),
 		}):Play()
 	end
 
@@ -5142,7 +5082,7 @@ function Skibidi.CreateTextInput(Parent, Options)
 			:Create(
 				boxStroke,
 				TweenFast,
-				{ Color = EdgeRest(), Thickness = 1, Transparency = Theme.StrokeAlpha or 0.34 }
+				{ Color = EdgeRest(), Thickness = 1, Transparency = Theme.StrokeAlpha or 0.60 }
 			)
 			:Play()
 		if boxGlow then
@@ -5524,7 +5464,7 @@ function Skibidi.CreateInputList(Parent, Options)
 			TweenService:Create(
 				slotStroke,
 				TweenFast,
-				{ Color = EdgeRest(), Thickness = 1, Transparency = Theme.StrokeAlpha or 0.34 }
+				{ Color = EdgeRest(), Thickness = 1, Transparency = Theme.StrokeAlpha or 0.60 }
 			):Play()
 			TweenService:Create(Badge, TweenFast, { TextColor3 = Theme.TextMuted }):Play()
 			values[i] = TB.Text
@@ -5737,8 +5677,8 @@ function Skibidi.CreateDivider(Parent, Options)
 	if not Options.Text or Options.Text == "" then
 		local d = Instance.new("Frame")
 		d.Size = UDim2.new(1, 0, 0, 1)
-		d.BackgroundColor3 = Theme.Accent
-		d.BackgroundTransparency = 0.4
+		d.BackgroundColor3 = Theme.TextMuted
+		d.BackgroundTransparency = 0.78
 		d.BorderSizePixel = 0
 		d.Parent = Parent
 		fadeEnds(d, 0)
@@ -5754,8 +5694,8 @@ function Skibidi.CreateDivider(Parent, Options)
 	local Line = Instance.new("Frame", Holder)
 	Line.Size = UDim2.new(1, 0, 0, 1)
 	Line.Position = UDim2.new(0, 0, 0.5, 0)
-	Line.BackgroundColor3 = Theme.Accent
-	Line.BackgroundTransparency = 0.45
+	Line.BackgroundColor3 = Theme.TextMuted
+	Line.BackgroundTransparency = 0.78
 	Line.BorderSizePixel = 0
 	fadeEnds(Line, 0)
 
@@ -5769,7 +5709,7 @@ function Skibidi.CreateDivider(Parent, Options)
 	Cap.BorderSizePixel = 0
 	Cap.Font = Theme.FontMedium
 	Cap.TextSize = Theme.CaptionSize
-	Cap.TextColor3 = Theme.Accent
+	Cap.TextColor3 = Theme.TextMuted
 	SetText(Cap, Options.Text, string.upper)
 	MakePadding(Cap, 10, 10, 1, 1)
 
@@ -6646,7 +6586,7 @@ function Skibidi.CreateDropdown(Parent, Options)
 	Chevron.BackgroundTransparency = 1
 	Chevron.Font = Theme.FontIcon
 	Chevron.TextSize = 12
-	Chevron.TextColor3 = Theme.AccentDim
+	Chevron.TextColor3 = Theme.TextMuted
 	Chevron.Text = "▼"
 
 	local List = Instance.new("Frame", Card)
@@ -6721,7 +6661,7 @@ function Skibidi.CreateDropdown(Parent, Options)
 		TweenService:Create(
 			Chevron,
 			TweenMed,
-			{ Rotation = open and 180 or 0, TextColor3 = open and Theme.Accent or Theme.AccentDim }
+			{ Rotation = open and 180 or 0, TextColor3 = open and Theme.Accent or Theme.TextMuted }
 		):Play()
 		if open then
 			-- Rows arrive in list order rather than all at once, which is
@@ -8091,13 +8031,13 @@ function Skibidi.CreateCardList(Parent, Options)
 			TweenService:Create(
 				card.Edge,
 				info,
-				{ Color = on and Theme.Accent or EdgeRest(), Transparency = on and 0 or (Theme.StrokeAlpha or 0.34) }
+				{ Color = on and Theme.Accent or EdgeRest(), Transparency = on and 0 or (Theme.StrokeAlpha or 0.60) }
 			):Play()
 			TweenService:Create(card.Tick, info, { Size = UDim2.new(0, 3, 0, on and card.TickMax or 0) }):Play()
 		else
 			card.Frame.BackgroundColor3, card.Title.TextColor3 = bg, text
 			card.Edge.Color, card.Edge.Transparency =
-				on and Theme.Accent or EdgeRest(), on and 0 or (Theme.StrokeAlpha or 0.34)
+				on and Theme.Accent or EdgeRest(), on and 0 or (Theme.StrokeAlpha or 0.60)
 			card.Tick.Size = UDim2.new(0, 3, 0, on and card.TickMax or 0)
 		end
 		card.Check.Text = on and "✓" or ""
@@ -8718,7 +8658,7 @@ function Skibidi.CreateStatusHUD(Options)
 	Card.Parent = Root
 	MakeCorner(Card, UDim.new(0, Theme.CornerRadius))
 	MakeAnimatedStroke(Card, Accent, 1.4)
-	MakeGlass(Card, 0.14)
+	MakeGloss(Card, 0.14)
 	do
 		local grain = MakeGrain(Card)
 		if grain then
@@ -8788,7 +8728,7 @@ function Skibidi.CreateStatusHUD(Options)
 	TitleLabel.BackgroundTransparency = 1
 	TitleLabel.Font = Theme.FontBold
 	TitleLabel.TextSize = titleSz
-	TitleLabel.TextColor3 = Theme.AccentSec
+	TitleLabel.TextColor3 = Theme.TextPrimary
 	TitleLabel.TextXAlignment = Enum.TextXAlignment.Center
 	TitleLabel.TextYAlignment = Enum.TextYAlignment.Center
 	TitleLabel.TextTruncate = Enum.TextTruncate.AtEnd
@@ -8797,13 +8737,6 @@ function Skibidi.CreateStatusHUD(Options)
 	local TitleLimit = Instance.new("UISizeConstraint")
 	TitleLimit.MaxSize = Vector2.new(1000, 1000)
 	TitleLimit.Parent = TitleLabel
-	do
-		local a, b = AccentPair(Accent)
-		local g = Instance.new("UIGradient")
-		g.Color = ColorSequence.new(Lighten(a, 0.28), Lighten(b, 0.12))
-		g.Rotation = 90
-		g.Parent = TitleLabel
-	end
 
 	local SubPill = Instance.new("Frame")
 	SubPill.LayoutOrder = 3
@@ -9277,7 +9210,7 @@ function Skibidi.CreateStatusHUD(Options)
 			local dot = on and Accent or Theme.TextMuted
 			local txt = on and Theme.ActiveTabText or (alive and Theme.TextPrimary or Theme.TextMuted)
 			local edgeColor = on and Accent or EdgeRest()
-			local edgeAlpha = on and 0 or (Theme.StrokeAlpha or 0.34)
+			local edgeAlpha = on and 0 or (Theme.StrokeAlpha or 0.60)
 			if animate then
 				TweenService:Create(Btn, TweenFast, { BackgroundColor3 = bg }):Play()
 				TweenService:Create(Dot, TweenFast, { BackgroundColor3 = dot }):Play()
